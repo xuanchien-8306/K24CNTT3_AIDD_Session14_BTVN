@@ -56,7 +56,7 @@ function calc(service, weight) {
   if (service == 'wash_dry') p = 20000;
   if (service == 'wash_iron') p = 30000;
   var t = p * weight;
-  if (weight > 5) t = t - t * 0.1;
+  if (weight >= 5) t = t - t * 0.1;
   return Math.round(t);
 }
 
