@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
+import {calculatePreview} from '../src/preview.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -44,15 +45,6 @@ async function stopServer(proc) {
       proc.kill();
     });
   }
-}
-
-function frontendPreview(service, weight, express) {
-  const w = Number(weight);
-  if (!(w > 0)) return 0;
-  let preview = {wash: 15000, wash_dry: 20000, wash_iron: 30000}[service] * w;
-  if (w >= 5) preview = preview * 0.9;
-  if (express) preview = preview * 1.3;
-  return Math.round(preview);
 }
 
 function localDay(offsetDays) {
@@ -170,7 +162,7 @@ describe('Change Request: express laundry option', () => {
         ...c,
       });
       assert.equal(status, 201);
-      assert.equal(data.total, frontendPreview(c.service, c.weight, c.express));
+      assert.equal(data.total, calculatePreview(c.service, c.weight, c.express));
     }
   });
 

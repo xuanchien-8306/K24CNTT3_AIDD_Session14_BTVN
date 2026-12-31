@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {calculatePreview} from './preview.js';
 
 const NAMES = {wash: 'Giặt', wash_dry: 'Giặt sấy', wash_iron: 'Giặt ủi'};
 const ST = {received: 'Mới nhận', washing: 'Đang giặt', ready: 'Chờ trả', delivered: 'Đã trả', cancelled: 'Đã huỷ'};
@@ -21,14 +22,7 @@ export default function App() {
   useEffect(load, [q, status]);
 
   // tam tinh (copy tu server)
-  let preview = 0;
-  const w = Number(f.weight);
-  if (w > 0) {
-    preview = {wash: 15000, wash_dry: 20000, wash_iron: 30000}[f.service] * w;
-    if (w >= 5) preview = preview * 0.9;
-    if (f.express) preview = preview * 1.3;
-    preview = Math.round(preview);
-  }
+  const preview = calculatePreview(f.service, f.weight, f.express);
 
   async function save(e) {
     e.preventDefault();

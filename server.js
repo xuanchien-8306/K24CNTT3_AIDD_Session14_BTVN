@@ -94,9 +94,10 @@ const server = createServer(async (req, res) => {
     if (!(w > 0 && w <= 100)) return send(res, 400, {error: 'Số kg không hợp lệ'});
     if (b.express !== undefined && typeof b.express !== 'boolean') return send(res, 400, {error: 'Trường giặt gấp không hợp lệ'});
     var express = Boolean(b.express);
-    var pickupDate = express ? day(0) : day(2);
+    var today = day(0);
+    var pickupDate = express ? today : day(2);
     var info = db.prepare('INSERT INTO orders (customer,phone,service,weight,total,status,received_date,pickup_date,delivered_date,express) VALUES (?,?,?,?,?,?,?,?,?,?)')
-      .run(String(b.customer).trim(), b.phone, b.service, w, calc(b.service, w, express), 'received', day(0), pickupDate, null, express ? 1 : 0);
+      .run(String(b.customer).trim(), b.phone, b.service, w, calc(b.service, w, express), 'received', today, pickupDate, null, express ? 1 : 0);
     return send(res, 201, toJson(db.prepare('SELECT * FROM orders WHERE id = ?').get(info.lastInsertRowid)));
   }
 

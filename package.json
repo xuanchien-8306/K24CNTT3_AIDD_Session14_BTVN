@@ -5,7 +5,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "vite --port 4311 --strictPort",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22.13.0"
